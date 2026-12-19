@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8f3">
+<title>100 Days With You ♡</title>
+
+<style>
+:root {
+  --pink: #f5d6e5;
+  --lavender: #e7dcfa;
+  --deep: #ad7ba9;
+  --ink: #765d78;
+  --cream: #fffafd;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: var(--ink);
+  background: linear-gradient(145deg,#fff1f5,#eee7ff,#fff7f7);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  bottom: -40px;
+  color: #d49dc8;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .65; }
+  85% { opacity: .5; }
+  100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 35px 20px 55px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: appear .8s ease;
+}
+
+.screen.active { display: flex; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #b38bad;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(42px,10vw,66px);
+  line-height: 1.12;
+  font-weight: normal;
+  margin: 24px 0 15px;
+}
+
+h1 em { color: #bd87ae; }
+
+h2 {
+  font-size: 31px;
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.btn {
+  border: none;
+  padding: 15px 28px;
+  margin-top: 22px;
+  border-radius: 40px;
+  color: white;
+  background: linear-gradient(110deg,#d99ebf,#b19bd8);
+  font-size: 14px;
+  box-shadow: 0 8px 22px #bd91ba40;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:active { transform: scale(.96); }
+
+.card {
+  width: 100%;
+  max-width: 470px;
+  background: #ffffffbd;
+  border: 1px solid white;
+  border-radius: 25px;
+  padding: 30px 23px;
+  margin: 13px auto;
+  box-shadow: 0 12px 35px #b899b51c;
+}
+
+.flower {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.counter {
+  font-size: 105px;
+  color: #bd8cb6;
+  line-height: 1;
+  margin: 15px 0;
+}
+
+.counter-label {
+  font-family: Arial,sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.small {
+  font-family: Arial,sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #ad91ac;
+}
+
+.letter {
+  display: none;
+  background: #fff4f9;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: left;
+  line-height: 2;
+  font-size: 15px;
+  margin-top: 18px;
+  animation: appear .7s ease;
+}
+
+.promise {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.promise div {
+  background: #fff6fa;
+  border-radius: 16px;
+  padding: 17px 5px;
+  font-family: Arial,sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.promise span {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+footer {
+  font-size: 17px;
+  font-style: italic;
+  color: #b78caf;
+  margin-top: 30px;
+}
+
+@media(max-width:380px) {
+  .counter { font-size: 85px; }
+  .promise div { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- WELCOME -->
+<section class="screen active" id="welcome">
+
+  <div class="flower">🌷</div>
+
+  <div class="eyebrow">A little surprise for someone special</div>
+
+  <h1>Hey, <em>beautiful.</em></h1>
+
+  <p>
+    I made something for you.<br>
+    A little corner of the internet<br>
+    that belongs only to us.
+  </p>
+
+  <button class="btn" onclick="showScreen('home')">
+    Open your surprise ♡
+  </button>
+
+  <p class="small">MADE WITH LOVE · JUST FOR YOU</p>
+
+</section>
+
+
+<!-- HOME -->
+<section class="screen" id="home">
+
+  <div class="eyebrow">September 10 — December 19, 2026</div>
+
+  <h1>100 days with<br><em>my favourite girl.</em></h1>
+
+  <p>And somehow, you still give me butterflies.</p>
+
+  <div class="card">
+
+    <div class="counter">100</div>
+
+    <div class="counter-label">DAYS OF US ♡</div>
+
+    <p style="color:#bd8cb6;font-size:21px">
+      Happy 100 days, my love.
+    </p>
+
+    <p class="small">ONE HUNDRED DAYS.</p>
+
+  </div>
+
+  <div class="card">
+    <h2>To my beautiful girl</h2>
+
+    <p>
+      I wish I could put every little feeling into words.
+      But if there's one thing I want you to know,
+      it's that I'm incredibly happy I get to call you mine.
+      <br><br>
+      Thank you for making ordinary days feel special.
+      Thank you for being part of my little world.
+    </p>
+  </div>
+
+  <button class="btn" onclick="showScreen('letterScreen')">
+    There's a letter for you 💌
+  </button>
+
+</section>
+
+
+<!-- LOVE LETTER -->
+<section class="screen" id="letterScreen">
+
+  <div class="flower">💌</div>
+
+  <div class="eyebrow">A letter from my heart</div>
+
+  <h2>My dearest 慧慧,</h2>
+
+  <p>
+    There's something I've been wanting to tell you.
+    But I wanted you to have a little moment to yourself
+    to read it.
+  </p>
+
+  <button class="btn" id="openLetter" onclick="revealLetter()">
+    Unfold your letter ♡
+  </button>
+
+  <div class="letter" id="letter">
+
+    My love,
+
+    <br><br>
+
+    Happy 100 days.
+
+    <br><br>
+
+    I know a hundred days might not seem like a long
+    time in the grand scheme of things, but to me,
+    every single day has meant something.
+
+    <br><br>
+
+    I love our conversations, our silly moments,
+    the way we miss each other, and even the little
+    things that probably seem insignificant to anyone else.
+
+    <br><br>
+
+    I know we won't always have perfect days.
+    We do misunderstand each other, get upset,
+    or have moments when things feel difficult.
+    But I want us to keep communicating, learning,
+    growing and choosing each other.
+
+    <br><br>
+
+    I wish I could hold your hand right now,
+    kiss your forehead, and tell you how much
+    you mean to me.
+
+    <br><br>
+
+    Until I can do that, here's a little reminder:
+    someone is thinking about you and smiling because you exist.
+
+    <br><br>
+
+    I hope we get to experience so many more
+    anniversaries, birthdays, adventures and
+    quiet ordinary days together.
+
+    <br><br>
+
+    You are my favourite person, my pretty girl,
+    and my favourite part of so many days.
+
+    <br><br>
+
+    I love you. Always.
+
+    <br><br>
+
+    Forever yours,<br>
+    tintin ♡
+
+  </div>
+
+  <button class="btn" onclick="showScreen('promises')">
+    One more thing...
+  </button>
+
+</section>
+
+
+<!-- PROMISES -->
+<section class="screen" id="promises">
+
+  <div class="flower">🧸</div>
+
+  <div class="eyebrow">A few things I promise</div>
+
+  <h1>Little promises,<br><em>big love.</em></h1>
+
+  <div class="card">
+
+    <div class="promise">
+      <div><span>♡</span>To keep choosing you.</div>
+      <div><span>☁</span>To listen and understand.</div>
+      <div><span>🌷</span>To grow with you.</div>
+    </div>
+
+    <p>
+      I don't promise perfection.<br>
+      I promise to keep trying.
+    </p>
+
+  </div>
+
+  <button class="btn" onclick="showScreen('finalScreen')">
+    The final surprise ✨
+  </button>
+
+</section>
+
+
+<!-- FINAL -->
+<section class="screen" id="finalScreen">
+
+  <div class="flower">💗</div>
+
+  <div class="eyebrow">One last thing, my love</div>
+
+  <h1>I'd choose<br><em>you again.</em></h1>
+
+  <div class="card">
+
+    <p>
+      Out of all the people in this world,
+      I'm glad our paths crossed.
+      <br><br>
+      Here's to more laughter, more adventures,
+      and a lifetime
+      of little moments.
+    </p>
+
+    <h2 style="color:#bd87ae">I love you, 慧慧.</h2>
+
+    <p class="small">HAPPY 100 DAYS, MY GIRL ♡</p>
+
+  </div>
+
+  <button class="btn" onclick="celebrate()">
+    Send me a thousand hearts 💕
+  </button>
+
+  <div id="finalMessage" style="display:none">
+    <h2>MWAH MWAH MWAH ♡</h2>
+    <p>You're stuck with me, pretty girl. 😚</p>
+  </div>
+
+  <footer>Made only for Huihui.</footer>
+
+</section>
+
+
+<script>
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+function revealLetter() {
+  document.getElementById('letter').style.display = 'block';
+
+  document.getElementById('openLetter').innerText =
+    'Your letter is open ♡';
+}
+
+function makeHeart() {
+  const heart = document.createElement('div');
+
+  heart.className = 'particle';
+  heart.innerText = ['♡','♥','✿','💕'][Math.floor(Math.random()*4)];
+
+  heart.style.left = Math.random()*100 + '%';
+  heart.style.fontSize = (14 + Math.random()*20) + 'px';
+  heart.style.animationDuration = (7 + Math.random()*8) + 's';
+
+  document.getElementById('particles').appendChild(heart);
+
+  setTimeout(() => heart.remove(),16000);
+}
+
+setInterval(makeHeart,650);
+
+function celebrate() {
+
+  document.getElementById('finalMessage').style.display = 'block';
+
+  for(let i=0; i<55; i++) {
+
+    const heart = document.createElement('div');
+
+    heart.innerText = ['💗','💕','♡','💜','🌷'][Math.floor(Math.random()*5)];
+
+    heart.style.position = 'fixed';
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.top = Math.random()*100 + 'vh';
+    heart.style.fontSize = (18+Math.random()*22)+'px';
+    heart.style.pointerEvents = 'none';
+    heart.style.zIndex = '20';
+
+    document.body.appendChild(heart);
+
+    heart.animate([
+      { transform:'translateY(0) scale(1)',opacity:1 },
+      { transform:'translateY(-180px) scale(.3)',opacity:0 }
+    ],{
+      duration:1800+Math.random()*1200,
+      easing:'ease-out'
+    });
+
+    setTimeout(()=>heart.remove(),3200);
+  }
+}
+
+</script>
+
+</body>
+</html>
